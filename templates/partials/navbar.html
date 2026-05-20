@@ -1,0 +1,27 @@
+<header class="site-header">
+    <nav class="navbar container">
+        <a class="brand" href="{% url 'products:home' %}">Asgard Mart</a>
+        <button class="nav-toggle" data-nav-toggle aria-label="Toggle menu">Menu</button>
+        <div class="nav-links" data-nav-links>
+            <a href="{% url 'products:shop' %}">Shop</a>
+            {% for category in nav_categories %}
+                <a href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+            {% endfor %}
+            {% if user.is_staff %}<a href="{% url 'dashboard:home' %}">Dashboard</a>{% endif %}
+        </div>
+        <div class="nav-actions">
+            <div class="searchbox">
+                <input type="search" data-live-search placeholder="Search relics and gear" aria-label="Search products">
+                <div class="search-results" data-search-results></div>
+            </div>
+            <button class="icon-btn" data-theme-toggle aria-label="Toggle theme">Mode</button>
+            <a class="cart-pill" href="{% url 'cart:detail' %}">Cart <span data-cart-count>{{ cart_count }}</span></a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:profile' %}">Profile</a>
+                <form class="inline-form" action="{% url 'accounts:logout' %}" method="post">{% csrf_token %}<button>Logout</button></form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>

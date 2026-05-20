@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Asgard Mart{% endblock %}
+{% block meta_description %}{{ product.description|truncatewords:24 }}{% endblock %}
+{% block content %}
+<section class="container product-detail">
+    <div class="gallery">
+        <div class="main-image product-image">
+            {% if product.image %}<img data-main-image src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+        </div>
+        <div class="thumbs">
+            {% if product.image %}<button data-preview="{{ product.image.url }}"><img src="{{ product.image.url }}" alt="{{ product.name }}"></button>{% endif %}
+            {% for image in product.gallery.all %}
+                <button data-preview="{{ image.image.url }}"><img src="{{ image.image.url }}" alt="{{ image.alt_text }}"></button>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="detail-copy">
+        <p class="eyebrow">{{ product.category.name }}</p>
+        <h1>{{ product.name }}</h1>
+        <p>{{ product.description }}</p>
+        <div class="price large">₹{{ product.price }}</div>
+        <p>{{ product.stock }} in stock</p>
+        <button class="btn primary" data-add-cart="{{ product.id }}">Add to cart</button>
+        <button class="btn" data-wishlist="{{ product.id }}">Wishlist</button>
+    </div>
+</section>
+<section class="container section">
+    <div class="section-heading"><h2>Related products</h2></div>
+    <div class="product-grid">{% include 'products/partials/product_cards.html' with products=related_products %}</div>
+</section>
+{% endblock %}

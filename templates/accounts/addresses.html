@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Addresses | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container account-layout">
+    <form class="panel form-panel" method="post">{% csrf_token %}
+        <h1>Add Address</h1>
+        {{ form.as_p }}
+        <button class="btn primary">Save address</button>
+    </form>
+    <div class="stack">
+        {% for address in addresses %}
+            <article class="panel">
+                <h3>{{ address.full_name }}</h3>
+                <p>{{ address.line1 }}, {{ address.city }}, {{ address.state }} {{ address.postal_code }}</p>
+                <a href="{% url 'accounts:delete_address' address.pk %}">Delete</a>
+            </article>
+        {% empty %}<p>No addresses saved.</p>{% endfor %}
+    </div>
+</section>
+{% endblock %}

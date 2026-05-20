@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Invoice {{ order.order_number }} | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container invoice panel">
+    <h1>Invoice</h1>
+    <p>Order: {{ order.order_number }}</p>
+    <p>Date: {{ order.created_at|date:"M d, Y" }}</p>
+    <table><thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead><tbody>
+        {% for item in order.items.all %}<tr><td>{{ item.product.name }}</td><td>{{ item.quantity }}</td><td>₹{{ item.total }}</td></tr>{% endfor %}
+    </tbody></table>
+    <h2>Total: ₹{{ order.total }}</h2>
+    <button class="btn" onclick="window.print()">Print</button>
+</section>
+{% endblock %}

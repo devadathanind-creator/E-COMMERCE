@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Login | Asgard Mart{% endblock %}
+{% block content %}
+<section class="auth-page container">
+    <form class="panel form-panel" method="post">{% csrf_token %}
+        <h1>Login</h1>
+        {{ form.as_p }}
+        <button class="btn primary">Login</button>
+        <p><a href="{% url 'accounts:password_reset' %}">Forgot password?</a> · <a href="{% url 'accounts:register' %}">Create account</a></p>
+    </form>
+</section>
+{% endblock %}

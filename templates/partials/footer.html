@@ -1,0 +1,20 @@
+<footer class="footer">
+    <div class="container footer-grid">
+        <div>
+            <h3>Asgard Mart</h3>
+            <p>A thunder-charged storefront for daily essentials, tech, and lifestyle gear.</p>
+        </div>
+        <div>
+            <h4>Store</h4>
+            <a href="{% url 'products:shop' %}">All products</a>
+            <a href="{% url 'products:wishlist' %}">Wishlist</a>
+            <a href="{% url 'orders:history' %}">Orders</a>
+        </div>
+        <div>
+            <h4>Account</h4>
+            <a href="{% url 'accounts:profile' %}">Profile</a>
+            <a href="{% url 'accounts:addresses' %}">Addresses</a>
+            <a href="{% url 'accounts:change_password' %}">Change password</a>
+        </div>
+    </div>
+</footer>

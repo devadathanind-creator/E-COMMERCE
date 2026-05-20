@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container dashboard">
+    <h1>Admin Dashboard</h1>
+    <div class="metric-grid">
+        <article class="metric"><span>Orders</span><strong>{{ order_count }}</strong></article>
+        <article class="metric"><span>Sales</span><strong>₹{{ sales_total }}</strong></article>
+        <article class="metric"><span>Products</span><strong>{{ product_count }}</strong></article>
+        <article class="metric"><span>Users</span><strong>{{ user_count }}</strong></article>
+    </div>
+    <div class="dashboard-links">
+        <a class="btn" href="{% url 'dashboard:products' %}">Manage products</a>
+        <a class="btn" href="{% url 'dashboard:categories' %}">Manage categories</a>
+        <a class="btn" href="{% url 'dashboard:orders' %}">Manage orders</a>
+        <a class="btn" href="{% url 'dashboard:users' %}">Manage users</a>
+    </div>
+    <div class="panel"><h2>Recent orders</h2>{% for order in recent_orders %}<p>{{ order.order_number }} · {{ order.user }} · ₹{{ order.total }}</p>{% empty %}<p>No orders.</p>{% endfor %}</div>
+</section>
+{% endblock %}

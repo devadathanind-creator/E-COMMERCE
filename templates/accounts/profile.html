@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Profile | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container account-layout">
+    <aside class="side-nav">
+        <a href="{% url 'accounts:profile' %}">Profile</a>
+        <a href="{% url 'accounts:addresses' %}">Addresses</a>
+        <a href="{% url 'accounts:change_password' %}">Change password</a>
+        <a href="{% url 'orders:history' %}">Orders</a>
+    </aside>
+    <form class="panel form-panel" method="post" enctype="multipart/form-data">{% csrf_token %}
+        <h1>Profile</h1>
+        {{ user_form.as_p }}
+        {{ profile_form.as_p }}
+        <button class="btn primary">Save profile</button>
+    </form>
+</section>
+{% endblock %}

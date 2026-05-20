@@ -1,0 +1,16 @@
+from django.db import models
+
+from apps.orders.models import Order
+
+
+class Payment(models.Model):
+    PROVIDERS = [("razorpay", "Razorpay"), ("stripe", "Stripe"), ("cod", "Cash on Delivery")]
+    order = models.OneToOneField(Order, on_delete=models.CASCADE, related_name="payment")
+    provider = models.CharField(max_length=20, choices=PROVIDERS)
+    provider_order_id = models.CharField(max_length=120, blank=True)
+    provider_payment_id = models.CharField(max_length=120, blank=True)
+    status = models.CharField(max_length=30, default="created")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.provider} payment for {self.order}"

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Cart | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container page-header"><h1>Your Cart</h1></section>
+<section class="container cart-layout">
+    <div class="stack">
+        {% for item in cart.items.all %}
+        <article class="cart-row" data-cart-row="{{ item.id }}">
+            <div>
+                <h3>{{ item.product.name }}</h3>
+                <p>₹{{ item.product.price }}</p>
+            </div>
+            <input type="number" min="1" value="{{ item.quantity }}" data-quantity="{{ item.id }}">
+            <strong data-line-total="{{ item.id }}">₹{{ item.total }}</strong>
+            <a href="{% url 'cart:remove' item.id %}">Remove</a>
+        </article>
+        {% empty %}<p>Your cart is empty.</p>{% endfor %}
+    </div>
+    <aside class="panel summary">
+        <h2>Order Summary</h2>
+        <p>Subtotal <strong>₹{{ cart.subtotal }}</strong></p>
+        <p>Discount <strong>₹{{ cart.discount }}</strong></p>
+        <p>Total <strong data-cart-total>₹{{ cart.total }}</strong></p>
+        <form method="post" action="{% url 'cart:coupon' %}">{% csrf_token %}
+            <input name="code" placeholder="Coupon code">
+            <button class="btn">Apply</button>
+        </form>
+        <a class="btn primary full" href="{% url 'orders:checkout' %}">Checkout</a>
+    </aside>
+</section>
+{% endblock %}

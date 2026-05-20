@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<section class="container dashboard"><h1>Categories</h1><a class="btn primary" href="/admin/products/category/add/">Add category</a><div class="table-wrap"><table>{% for category in categories %}<tr><td>{{ category.name }}</td><td>{{ category.slug }}</td><td><a href="/admin/products/category/{{ category.id }}/change/">Edit</a></td></tr>{% endfor %}</table></div></section>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Shop | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container page-header">
+    <h1>Shop</h1>
+    <form class="filters" method="get">
+        <input name="q" value="{{ request.GET.q }}" placeholder="Search">
+        <select name="category">
+            <option value="">All categories</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if active_category == category.slug %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+        <input name="min_price" value="{{ request.GET.min_price }}" type="number" placeholder="Min">
+        <input name="max_price" value="{{ request.GET.max_price }}" type="number" placeholder="Max">
+        <select name="sort">
+            <option value="latest">Latest</option>
+            <option value="price_asc">Price: Low to high</option>
+            <option value="price_desc">Price: High to low</option>
+            <option value="name">Name</option>
+        </select>
+        <button class="btn">Filter</button>
+    </form>
+</section>
+<section class="container section">
+    <div class="product-grid">
+        {% include 'products/partials/product_cards.html' with products=products %}
+    </div>
+    {% include 'partials/pagination.html' %}
+</section>
+{% endblock %}

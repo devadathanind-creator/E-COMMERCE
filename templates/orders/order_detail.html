@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Order {{ order.order_number }} | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container order-detail">
+    <div class="panel">
+        <h1>Order {{ order.order_number }}</h1>
+        <p>Status: <strong>{{ order.get_status_display }}</strong></p>
+        <p>Payment: {{ order.get_payment_method_display }}</p>
+        <div class="timeline"><span class="{{ order.status }}">Placed</span><span>Packed</span><span>Shipped</span><span>Delivered</span></div>
+        <a class="btn" href="{% url 'orders:invoice' order.order_number %}">View invoice</a>
+    </div>
+    <div class="stack">
+        {% for item in order.items.all %}<article class="cart-row"><span>{{ item.product.name }}</span><span>{{ item.quantity }}</span><strong>₹{{ item.total }}</strong></article>{% endfor %}
+    </div>
+</section>
+{% endblock %}

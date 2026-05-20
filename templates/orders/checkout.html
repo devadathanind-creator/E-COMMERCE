@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container checkout-grid">
+    <form class="panel form-panel" method="post">{% csrf_token %}
+        <h1>Checkout</h1>
+        {% if addresses %}
+            {% for address in addresses %}
+                <label class="choice"><input type="radio" name="address" value="{{ address.id }}" {% if forloop.first %}checked{% endif %}> {{ address.full_name }} - {{ address.city }}</label>
+            {% endfor %}
+        {% else %}
+            <p>Please add an address before checkout.</p>
+            <a href="{% url 'accounts:addresses' %}">Add address</a>
+        {% endif %}
+        <h3>Payment</h3>
+        <label class="choice"><input type="radio" name="payment_method" value="cod" checked> Cash on delivery</label>
+        <label class="choice"><input type="radio" name="payment_method" value="razorpay"> Razorpay</label>
+        <label class="choice"><input type="radio" name="payment_method" value="stripe"> Stripe</label>
+        <button class="btn primary" {% if not addresses %}disabled{% endif %}>Place order</button>
+    </form>
+    <aside class="panel summary">
+        <h2>Summary</h2>
+        {% for item in cart.items.all %}<p>{{ item.product.name }} × {{ item.quantity }} <strong>₹{{ item.total }}</strong></p>{% endfor %}
+        <p>Total <strong>₹{{ cart.total }}</strong></p>
+    </aside>
+</section>
+{% endblock %}

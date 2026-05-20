@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Orders | Asgard Mart{% endblock %}
+{% block content %}
+<section class="container page-header"><h1>Order History</h1></section>
+<section class="container stack">
+    {% for order in orders %}
+        <article class="panel order-card">
+            <h3><a href="{{ order.get_absolute_url }}">{{ order.order_number }}</a></h3>
+            <p>{{ order.get_status_display }} · ₹{{ order.total }} · {{ order.created_at|date:"M d, Y" }}</p>
+        </article>
+    {% empty %}<p>No orders yet.</p>{% endfor %}
+</section>
+{% endblock %}

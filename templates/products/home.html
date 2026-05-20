@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Asgard Mart | Home{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow">Worthy deals from the nine realms</p>
+            <h1>Bring the thunder to your cart.</h1>
+            <p>A storm-forged ecommerce experience with electric offers, golden highlights, and swift checkout.</p>
+            <a class="btn primary" href="{% url 'products:shop' %}">Enter the vault</a>
+        </div>
+    </div>
+</section>
+<section class="asgard-collection">
+    <div class="container">
+        <div class="section-heading collection-heading">
+            <div>
+                <p class="eyebrow">Collector drop</p>
+                <h2>Thor-Inspired Product Collection</h2>
+            </div>
+            <a href="{% url 'products:category' 'asgard-relics' %}">View Asgard Relics</a>
+        </div>
+        <div class="asgard-grid">
+            {% include 'products/partials/asgard_product_cards.html' with products=asgard_products %}
+        </div>
+    </div>
+</section>
+<section class="container section">
+    <div class="section-heading"><h2>Realm Categories</h2><a href="{% url 'products:shop' %}">View all</a></div>
+    <div class="category-grid">
+        {% for category in categories %}
+            <a class="category-card" href="{{ category.get_absolute_url }}">{{ category.name }}</a>
+        {% empty %}
+            <p>No categories yet. Load fixtures to see demo data.</p>
+        {% endfor %}
+    </div>
+</section>
+<section class="container section">
+    <div class="section-heading"><h2>Chosen by the Thunder</h2></div>
+    <div class="product-grid">
+        {% include 'products/partials/product_cards.html' with products=featured_products %}
+    </div>
+</section>
+{% endblock %}
